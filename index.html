@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Unidad 3 · Fases de un proyecto comunitario</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+  <style>
+    /* ---------- RESET + VARIABLES ---------- */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --morado-principal: #9B59B6;
+      --morado-oscuro: #6c3483;
+      --morado-claro: #F4ECF7;
+      --beige: #F5F5DC;
+      --blanco: #FFFFFF;
+      --gris-oscuro: #424242;
+      --amarillo-suave: #FBC02D;
+      --font: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+    }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: var(--gris-oscuro);
+      font-family: var(--font);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ---------- CONTENEDOR PRINCIPAL ---------- */
+    .presentation-wrapper {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      max-width: 100%;
+      max-height: 100%;
+      background: var(--beige);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 40px rgba(0,0,0,0.3);
+    }
+
+    /* ---------- SPLASH ---------- */
+    .splash {
+      position: absolute;
+      inset: 0;
+      z-index: 9999;
+      background: var(--beige);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.5s ease;
+      pointer-events: auto;
+    }
+    .splash.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    
+    .splash-button-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .splash-button-bg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 60px;
+      object-fit: contain;
+    }
+    .splash-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #0A4A2A;
+      color: var(--blanco);
+      border: none;
+      border-radius: 60px;
+      padding: 18px 48px;
+      font-size: 1.8rem;
+      font-weight: bold;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+      cursor: pointer;
+      transition: background 0.2s;
+      animation: pulse 1.8s infinite;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      white-space: nowrap;
+    }
+    .splash-btn:hover { background: #0D6B3E; }
+    .splash-btn img {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.06); }
+    }
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(20px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media (max-width: 700px) {
+      .splash-button-wrapper { max-width: 380px; }
+      .splash-btn { 
+        font-size: 1.2rem; 
+        padding: 14px 28px; 
+        gap: 8px;
+      }
+      .splash-btn img { width: 24px; height: 24px; }
+    }
+
+    /* ---------- BOTÓN CERRAR ---------- */
+    .close-btn {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      z-index: 8000;
+      background: #0A4A2A;
+      color: white;
+      border: none;
+      border-radius: 40px;
+      padding: 8px 18px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      transition: background 0.2s;
+    }
+    .close-btn:hover { background: #0D6B3E; }
+
+    /* ---------- BARRA DE PROGRESO ---------- */
+    .progress-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 6px;
+      width: 100%;
+      background: rgba(0,0,0,0.08);
+      z-index: 7000;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #0A4A2A;
+      transition: width 0.3s ease;
+    }
+
+    /* ---------- SWIPER ---------- */
+    .swiper {
+      width: 100%;
+      height: 100%;
+      background: var(--beige);
+    }
+    .swiper-slide {
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      padding: 80px 50px 70px 50px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: var(--beige);
+      scroll-behavior: smooth;
+    }
+    .swiper-slide:nth-child(odd) { background: var(--beige); }
+    .swiper-slide:nth-child(even) { background: var(--morado-claro); }
+
+    /* tipografía */
+    .swiper-slide h1 {
+      color: var(--morado-oscuro);
+      font-size: 2.6rem;
+      border-bottom: 4px solid var(--morado-principal);
+      display: inline-block;
+      padding-bottom: 8px;
+      margin-bottom: 20px;
+    }
+    .swiper-slide h2 {
+      color: var(--morado-oscuro);
+      font-size: 2rem;
+      margin: 15px 0 10px;
+    }
+    .swiper-slide h3 {
+      color: var(--morado-oscuro);
+      font-size: 1.5rem;
+      margin-top: 10px;
+    }
+    .swiper-slide p, .swiper-slide li {
+      color: var(--gris-oscuro);
+      font-size: 1.2rem;
+      line-height: 1.6;
+    }
+    .swiper-slide ul, .swiper-slide ol {
+      margin-left: 2rem;
+      margin-top: 12px;
+    }
+    .swiper-slide li { margin-bottom: 8px; }
+    
+    .highlight-box {
+      background: var(--morado-claro);
+      padding: 20px 24px;
+      border-radius: 12px;
+      font-weight: 600;
+      margin: 18px 0;
+      color: var(--gris-oscuro);
+      border-left: 5px solid var(--morado-principal);
+    }
+
+    /* ---------- TARJETA DE FASE (para cada slide) ---------- */
+    .fase-card {
+      background: white;
+      padding: 24px 28px;
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      border-left: 6px solid var(--morado-principal);
+      margin: 10px 0;
+    }
+    .fase-card .fase-titulo {
+      font-size: 1.8rem;
+      color: var(--morado-oscuro);
+      margin-bottom: 6px;
+    }
+    .fase-card .fase-desc {
+      font-size: 1.1rem;
+      color: #555;
+      margin-bottom: 12px;
+    }
+    .fase-card .preguntas {
+      background: var(--morado-claro);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 1rem;
+      color: #555;
+      margin: 10px 0;
+    }
+    .fase-card .ejemplo {
+      background: #FFF8E1;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 1rem;
+      border-left: 4px solid #FBC02D;
+      margin: 10px 0;
+    }
+    .fase-card .idea-clave {
+      color: var(--morado-principal);
+      font-style: italic;
+      font-size: 1rem;
+      margin: 10px 0;
+    }
+    .fase-card .img-container {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .fase-card .img-container img {
+      max-width: 200px;
+      max-height: 140px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid #ddd;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .fase-card .img-container img:hover { transform: scale(1.02); }
+    .eye-icon {
+      font-size: 28px;
+      cursor: pointer;
+      transition: transform 0.2s;
+      display: inline-block;
+    }
+    .eye-icon:hover { transform: scale(1.2); }
+
+    @media (max-width: 700px) {
+      .swiper-slide { padding: 70px 20px 80px 20px; }
+      .fase-card { padding: 18px 16px; }
+      .fase-card .fase-titulo { font-size: 1.4rem; }
+      .fase-card .img-container img { max-width: 100%; max-height: 120px; }
+    }
+
+    /* ---------- MODAL DE IMAGEN ---------- */
+    .image-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.92);
+      z-index: 10000;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 20px;
+    }
+    .image-modal.active { display: flex; }
+    .image-modal img {
+      max-width: 90%;
+      max-height: 85%;
+      border-radius: 12px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+      object-fit: contain;
+    }
+    .image-modal .modal-close {
+      position: absolute;
+      top: 25px;
+      right: 35px;
+      font-size: 40px;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+      transition: transform 0.2s;
+      background: rgba(255,255,255,0.15);
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border: 2px solid rgba(255,255,255,0.3);
+    }
+    .image-modal .modal-close:hover {
+      transform: scale(1.1);
+      background: rgba(255,255,255,0.25);
+    }
+    @media (max-width: 700px) {
+      .image-modal .modal-close { top: 15px; right: 20px; width: 50px; height: 50px; font-size: 30px; }
+    }
+
+    /* ---------- NAVEGACIÓN INFERIOR ---------- */
+    .nav-bar {
+      position: absolute;
+      bottom: 20px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      z-index: 6000;
+      pointer-events: none;
+    }
+    .nav-bar > * { pointer-events: auto; }
+    .nav-btn {
+      background: var(--morado-principal);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 10px 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      transition: background 0.2s;
+    }
+    .nav-btn:hover { background: var(--morado-oscuro); }
+    .nav-btn.hidden-btn { opacity: 0; pointer-events: none; }
+    .nav-counter {
+      background: rgba(255,255,255,0.85);
+      padding: 6px 18px;
+      border-radius: 40px;
+      font-weight: 600;
+      color: var(--gris-oscuro);
+      backdrop-filter: blur(4px);
+    }
+
+    .text-center { text-align: center; }
+    .text-muted { color: #777; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+
+<div class="presentation-wrapper" id="app">
+  <div class="splash" id="splash">
+    <div class="splash-button-wrapper">
+      <img class="splash-button-bg" src="https://www.dropbox.com/scl/fi/g23myssftopi8sctp6zx1/lineatime.png?rlkey=uidpx70uvxsf2kw06wu2touwp&st=zfnbn61e&dl=1" alt="Fondo del botón">
+      <button class="splash-btn" id="startBtn">
+        <img src="https://www.dropbox.com/scl/fi/g23myssftopi8sctp6zx1/lineatime.png?rlkey=uidpx70uvxsf2kw06wu2touwp&st=zfnbn61e&dl=1" alt="Ver">
+        INGRESAR
+      </button>
+    </div>
+  </div>
+
+  <button class="close-btn" id="closeBtn">✕ Cerrar</button>
+
+  <div class="progress-bar">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <!-- MODAL DE IMAGEN -->
+  <div class="image-modal" id="imageModal" onclick="closeModal()">
+    <span class="modal-close" onclick="closeModal()">✕</span>
+    <img id="modalImage" src="" alt="Imagen ampliada">
+  </div>
+
+  <div class="swiper" id="swiperContainer">
+    <div class="swiper-wrapper">
+      
+      <!-- SLIDE 0: PORTADA -->
+      <div class="swiper-slide">
+        <h1>Tema 2</h1>
+        <h2>Fases de un proyecto comunitario</h2>
+        <div class="highlight-box">
+          <strong>📌 Recurso visual e interactivo</strong> que muestra las fases de un proyecto comunitario: diagnóstico, planificación, ejecución, seguimiento y evaluación, con ejemplos claros y prácticos para aplicar en la comunidad.
+          <br><small class="text-muted">Duración estimada: 20 min</small>
+        </div>
+        <div style="display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 15px; flex-wrap: wrap;">
+          <img src="https://www.dropbox.com/scl/fi/f54cl9p5z1qv5yjnxfwjc/img0.jpg?rlkey=lo6o4rqk023x4r3m7ed08ewyc&st=362fn6h6&dl=1" 
+               alt="Vista general del proyecto comunitario" 
+               style="max-width: 100%; max-height: 300px; border-radius: 12px; cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,0.15);"
+               onclick="openModal(this.src)">
+          <span class="eye-icon" onclick="openModal(document.querySelector('.swiper-slide:first-child img').src)">👁️</span>
+        </div>
+        <p style="margin-top: 20px; text-align: center; color: var(--morado-principal); font-weight: 500;">⬇️ Desliza para conocer cada fase ⬇️</p>
+      </div>
+
+      <!-- SLIDE 1: FASE 1 -->
+      <div class="swiper-slide">
+        <div style="max-width: 900px; margin: 0 auto; width: 100%;">
+          <div class="fase-card" style="border-left-color: #9B59B6;">
+            <div class="fase-titulo">🔍 Fase 1: Identificación del problema</div>
+            <div class="fase-desc">Reconocer una necesidad o dificultad real en la comunidad.</div>
+            <div class="preguntas">
+              <strong>Preguntas guía:</strong> ¿Qué está pasando en mi comunidad? ¿Qué situación necesita mejorar? ¿A quiénes afecta?
+            </div>
+            <div class="ejemplo">
+              <strong>💡 Ejemplo:</strong> Deterioro del bosque por tala no controlada, afectando a familias y fuentes de agua.
+            </div>
+            <div class="idea-clave"><strong>Idea clave:</strong> Todo proyecto comienza con un problema real.</div>
+            <div class="img-container">
+              <img src="https://www.dropbox.com/scl/fi/qx9gsypzqbj5hx0hbu2cm/img1.jpg?rlkey=kk2tvgavvhygg1vn42u5ramgf&st=j6vet8yq&dl=1" 
+                   alt="Identificación del problema" 
+                   onclick="openModal(this.src)">
+              <span class="eye-icon" onclick="openModal(this.previousElementSibling.src)">👁️</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 2: FASE 2 -->
+      <div class="swiper-slide">
+        <div style="max-width: 900px; margin: 0 auto; width: 100%;">
+          <div class="fase-card" style="border-left-color: #8E44AD;">
+            <div class="fase-titulo">📋 Fase 2: Planificación</div>
+            <div class="fase-desc">Se organiza la propuesta de solución: qué se quiere lograr, qué actividades se realizan y qué resultados se esperan.</div>
+            <div class="preguntas">
+              <strong>Se define:</strong> Objetivo, Actividades, Recursos básicos, Resultados esperados.
+            </div>
+            <div class="ejemplo">
+              <strong>💡 Ejemplo:</strong> Objetivo: Recuperar áreas forestales afectadas. Actividades: Jornadas de reforestación, identificación de zonas prioritarias y charlas de sensibilización.
+            </div>
+            <div class="idea-clave"><strong>Idea clave:</strong> Planificar es pensar antes de actuar.</div>
+            <div class="img-container">
+              <img src="https://www.dropbox.com/scl/fi/twfrnzz2phyatlgj5ywwa/img2.jpg?rlkey=neecq6o4wcuoeu7a9cw64ebrc&st=qcmtv1ed&dl=1" 
+                   alt="Planificación" 
+                   onclick="openModal(this.src)">
+              <span class="eye-icon" onclick="openModal(this.previousElementSibling.src)">👁️</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 3: FASE 3 -->
+      <div class="swiper-slide">
+        <div style="max-width: 900px; margin: 0 auto; width: 100%;">
+          <div class="fase-card" style="border-left-color: #7D3C98;">
+            <div class="fase-titulo">🚀 Fase 3: Ejecución</div>
+            <div class="fase-desc">Poner en práctica lo planificado. Se realizan las actividades con la participación de la comunidad.</div>
+            <div class="ejemplo">
+              <strong>💡 Ejemplos:</strong> Jornadas de reforestación, reuniones comunitarias, charlas sobre prevención de incendios.
+            </div>
+            <div class="idea-clave"><strong>Idea clave:</strong> La ejecución convierte las ideas en acciones concretas.</div>
+            <div class="img-container">
+              <img src="https://www.dropbox.com/scl/fi/ojr9haxv04d9axbgpbbza/img3.jpg?rlkey=qz4284va3j3ne71d68h9q7ry9&st=s0wqy22q&dl=1" 
+                   alt="Ejecución" 
+                   onclick="openModal(this.src)">
+              <span class="eye-icon" onclick="openModal(this.previousElementSibling.src)">👁️</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 4: FASE 4 -->
+      <div class="swiper-slide">
+        <div style="max-width: 900px; margin: 0 auto; width: 100%;">
+          <div class="fase-card" style="border-left-color: #6C3483;">
+            <div class="fase-titulo">📊 Fase 4: Seguimiento</div>
+            <div class="fase-desc">Observar cómo avanza el proyecto y verificar si las actividades se están realizando como se planearon.</div>
+            <div class="preguntas">
+              <strong>Preguntas guía:</strong> ¿Se están haciendo las actividades? ¿Las personas están participando? ¿Qué dificultades han surgido?
+            </div>
+            <div class="ejemplo">
+              <strong>💡 Ejemplo:</strong> Revisar si las áreas sembradas están siendo cuidadas y si la comunidad mantiene su participación.
+            </div>
+            <div class="idea-clave"><strong>Idea clave:</strong> Dar seguimiento permite corregir a tiempo y mejorar el proyecto.</div>
+            <div class="img-container">
+              <img src="https://www.dropbox.com/scl/fi/rjkuhtbbrc1dhyh9dx4ew/img4.jpg?rlkey=d9hsyxvuq4lj54cyzyciaducy&st=uv23tt26&dl=1" 
+                   alt="Seguimiento" 
+                   onclick="openModal(this.src)">
+              <span class="eye-icon" onclick="openModal(this.previousElementSibling.src)">👁️</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 5: FASE 5 -->
+      <div class="swiper-slide">
+        <div style="max-width: 900px; margin: 0 auto; width: 100%;">
+          <div class="fase-card" style="border-left-color: #4A235A;">
+            <div class="fase-titulo">🎯 Fase 5: Evaluación y cierre</div>
+            <div class="fase-desc">Revisar los resultados y reflexionar sobre lo aprendido.</div>
+            <div class="preguntas">
+              <strong>Preguntas guía:</strong> ¿Se logró el objetivo? ¿Qué cambió en la comunidad? ¿Qué aprendimos? ¿Qué puede mejorar en el futuro?
+            </div>
+            <div class="ejemplo">
+              <strong>💡 Ejemplo:</strong> Se recuperaron áreas afectadas, aumentó la participación comunitaria y existe mayor compromiso con el cuidado del bosque.
+            </div>
+            <div class="idea-clave"><strong>Idea clave:</strong> Evaluar permite reconocer logros, aprender de la experiencia y fortalecer futuros proyectos.</div>
+            <div class="img-container">
+              <img src="https://www.dropbox.com/scl/fi/49keql59rw4nqfa8dvpp0/img5.jpg?rlkey=on58rjz6s1fsgn4y32u580il2&st=0ulgrckt&dl=1" 
+                   alt="Evaluación y cierre" 
+                   onclick="openModal(this.src)">
+              <span class="eye-icon" onclick="openModal(this.previousElementSibling.src)">👁️</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-bar" id="navBar">
+    <button class="nav-btn" id="prevBtn">◀ Anterior</button>
+    <span class="nav-counter" id="slideCounter">1 / 6</span>
+    <button class="nav-btn" id="nextBtn">Siguiente ▶</button>
+  </div>
+</div>
+
+<script>
+  (function(){
+    "use strict";
+
+    const splash = document.getElementById('splash');
+    const startBtn = document.getElementById('startBtn');
+    const closeBtn = document.getElementById('closeBtn');
+    const progressFill = document.getElementById('progressFill');
+    const slideCounter = document.getElementById('slideCounter');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const modal = document.getElementById('imageModal');
+    const modalImg = document.getElementById('modalImage');
+
+    const bgm = new Audio('https://www.dropbox.com/scl/fi/49a75ks3r82xxa0r6oqj1/musica-fondo.mp3?rlkey=1ag90k1gtwxhm6svit2qr6g75&st=chpxf7n1&dl=1');
+    bgm.loop = true;
+    bgm.volume = 0.2;
+
+    let swiper = null;
+
+    // FUNCIONES DEL MODAL
+    window.openModal = function(src) {
+      if (src) {
+        modalImg.src = src;
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    };
+
+    window.closeModal = function() {
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+    };
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    function updateProgress(activeIndex, total) {
+      const pct = ((activeIndex + 1) / total) * 100;
+      progressFill.style.width = pct + '%';
+      slideCounter.textContent = (activeIndex + 1) + ' / ' + total;
+      
+      if (activeIndex === 0) prevBtn.classList.add('hidden-btn');
+      else prevBtn.classList.remove('hidden-btn');
+      
+      if (activeIndex === total - 1) nextBtn.classList.add('hidden-btn');
+      else nextBtn.classList.remove('hidden-btn');
+    }
+
+    function requestFullscreen() {
+      const elem = document.documentElement;
+      if (elem.requestFullscreen) {
+        elem.requestFullscreen();
+      } else if (elem.webkitRequestFullscreen) {
+        elem.webkitRequestFullscreen();
+      } else if (elem.msRequestFullscreen) {
+        elem.msRequestFullscreen();
+      }
+    }
+
+    function initSwiper() {
+      swiper = new Swiper('.swiper', {
+        direction: 'horizontal',
+        loop: false,
+        on: {
+          slideChange: function() {
+            updateProgress(this.activeIndex, this.slides.length);
+          },
+          init: function() {
+            updateProgress(0, this.slides.length);
+          }
+        }
+      });
+      prevBtn.onclick = () => swiper.slidePrev();
+      nextBtn.onclick = () => swiper.slideNext();
+    }
+
+    function startPresentation() {
+      requestFullscreen();
+      bgm.play().catch(() => {});
+      splash.classList.add('hidden');
+      closeBtn.style.display = 'block';
+      if (!swiper) {
+        initSwiper();
+      }
+    }
+
+    function closePresentation() {
+      bgm.pause();
+      bgm.currentTime = 0;
+      splash.classList.remove('hidden');
+      closeBtn.style.display = 'none';
+      if (document.fullscreenElement) {
+        document.exitFullscreen();
+      } else if (document.webkitFullscreenElement) {
+        document.webkitExitFullscreen();
+      } else if (document.msFullscreenElement) {
+        document.msExitFullscreen();
+      }
+    }
+
+    startBtn.addEventListener('click', startPresentation);
+    closeBtn.addEventListener('click', closePresentation);
+
+  })();
+</script>
+</body>
+</html>
